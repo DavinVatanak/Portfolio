@@ -1,792 +1,111 @@
-# Dopefolio 🔥
+# Davin Vatanak — portfolio
 
-## A Blazing Fast Multipage Portfolio Template for Developers 🚀
+Binary-inspired static portfolio for Davin Vatanak, Full-Stack Developer and fifth-year engineering student at the Institute of Technology of Cambodia (ITC), available for a 12-week internship starting February 2027. His recent Saat R&D Center internship (Saat Menu, 1 July – 1 October 2026) leads the work and experience sections.
 
-## [Demo Link](https://dopefolio.netlify.app) 🔗
+Plain HTML, CSS, and vanilla JavaScript. No build step is required to serve the site.
 
-<div align="center">
-  <img src="https://i.postimg.cc/CxZXqhWM/ezgif-com-video-to-gif-1.gif" alt="Dopefolio Demo" width="100%" />
-  <br>
-</div>
+## Run locally
 
-<br/>
-<br/>
+Open `index.html` directly, or serve the folder with any static server:
 
----
+```bash
+npx serve .
+```
 
-<br/>
+`package.json` still holds the original Sass/PostCSS tooling for the base `css/style.css`. Current styling is plain CSS spread across `css/*.css`; avoid running the minifying `build` script unless you intend to rewrite `css/style.css`.
 
-## ( Update ): Project Achievement 🏆 
+## Structure
 
-**Dopefolio** has been listed as the **Hottest Frontend Tool of 2021** According to **CSS Tricks** 🥳. Thanks to all of you for supporting this project 🙌
+- `index.html` — markup, metadata, inline JSON-LD, CV viewer, project dialog and image lightbox.
+- `index.js` — public project data, EN/KM translations, archive filter/search/pagination, case-study dialog rendering, copy email, theme and language state, mobile menu.
+- `js/internship-config.js` — single source for internship dates, duration, location, graduation, confirmed role and work preferences, contact email, and email subjects; drives the hero badge, availability panel, contact copy, and email links.
+- `js/tech-icons.js` — technology registry and inline SVG icon renderer.
+- `js/skills.js` — core skills, category tabs, full tech collection.
+- `js/showcases.js` — featured project showcases, illustrative Saat Menu workflow, conceptual payment workflow diagram, architecture-diagram data/renderer, showcase gallery and image lightbox.
+- `js/private-projects.js` — nine bilingual private projects with extended case-study fields (no live links except Angkor Odyssey metadata).
+- `js/notes.js` — four bilingual engineering notes, including delayed Saat Menu payment confirmations, rendered from public-safe implementation details.
+- `js/beyond.js` — experience/notes/case-study labels, floating dock with hide-on-down/reveal-on-up behavior, command palette, Phnom Penh clocks.
+- `js/cv-viewer.js` — local PDF.js viewer with fit/zoom, open and download actions.
+- `js/vendor/pdfjs/` — vendored PDF.js build (Apache-2.0, see `LICENSE`).
+- `assets/` — portrait, favicon, project screenshots, technology logos.
+- `scripts/check-content.mjs` — content regression assertions.
+- `scripts/portrait.js` — regenerates the binary portrait from the source photo.
 
-**[Link to the CSS tricks article on Dopefolio](https://css-tricks.com/hottest-front-end-tools-in-2021/#aa-58-dopefolio)**   
+## Updating content
 
-<br/>
-
-----
-
-<br/>
+- Project entries live in `index.js` (public) and `js/private-projects.js` (private).
+- Internship availability lives in `js/internship-config.js`. Update dates, duration, email, or recommended preferences there; also update the static meta/OG/Twitter/JSON-LD tags and no-JS `mailto:` fallback in `index.html`. To retire availability after the internship, set `active: false` there.
+- Every project needs English and Khmer copy.
+- Never add a URL or source link to a private project.
+- Keep private descriptions to verified, publication-safe summaries: no source, credentials, or confidential business details.
+- Private work uses categories `frontend`, `backend`, `full-stack`, `devops`; the archive filter derives its categories from project data.
+- Technology icons are registered once in `js/tech-icons.js` and referenced by name; the Skills & Tools tabs are generated from the same registry.
+- [SVG sources and representative marks](assets/tech/SOURCES.md) documents logo provenance and where a representative mark is used.
 
 ## Features
 
-- ### **Easy to Setup 💯** 
-- ### **Free to Use ( OpenSource ) 🥳** 
-- ### **No Additional Frameworks 🤘** 
-- ### **No Additional Libraries 🙌** 
-- ### **Multi Page 💎** 
-- ### **Fully Responsive 🚀** 
-- ### **Super Fast and Optimized for SEO ⚡** 
-- ### **Great Audits Score 🎖️** 
+- Editorial monochrome layout for mobile, tablet, and desktop; light and dark themes with system preference detection and persistence.
+- English and Khmer interface with persistence, dynamic `lang`, and Khmer font fallback in the mono stack.
+- Binary portrait in the hero, sampled from a local headshot into a 46×58 grid of 0s and 1s, with pointer/touch interaction, idle flicker, visibility pause, and reduced-motion fallback.
+- Hero positioning: "Full-Stack Developer" headline, name and fifth-year ITC line, availability indicator with February 2027 and 12 weeks, concise Saat/KHQR/Angkor intro, live proof link to Angkor Odyssey, and primary "View selected work" / "View CV" actions; mobile puts intro, lede, and CTAs before the portrait.
+- Featured showcases: `01 Saat Menu` (internship project with role, organization, team, period, contributions, stack, illustrative demo, case-study CTA), `02 Angkor Odyssey` (live, team project), `03 Cookie Shop Storefront` (private). Each states purpose, contributions, tech, and clearly labels live, private, or illustrative status.
+- Saat Menu case study: overview, business problem, target users, role and contributions, team collaboration, stack, key features, customer ordering workflow, merchant management, payment integration, conceptual payment workflow diagram (main path plus delayed confirmation/reconciliation path) with a text alternative, architecture, technical decisions, engineering challenges, solutions, results, and lessons.
+- Case-study dialogs with project type/status meta, lead and walkthrough, project context, role, team & collaboration, audience, problem, features, data-driven architecture diagrams, stack, frontend/backend/database, workflow, technical decisions, testing, deployment, expandable challenges & solutions, results, lessons, and a screenshot gallery with an accessible lightbox (previous/next, arrow keys, Escape, backdrop close, focus restore).
+- One unified archive of all 23 projects with recruiter-friendly bilingual descriptions, category filters, tech filter, search across titles/descriptions/stack/aliases in both languages, pagination, URL state, empty state with reset, and keyboard-accessible project dialogs. Search accepts `Saat Menu`, `SaatMenu`, `SaatMoney`, `KHQR`, `Restaurant Ordering Platform`, and `Restaurant ordering`.
+- Experience & education section: Saat R&D Center Full-Stack Developer Intern card first with team, React ordering, NestJS APIs/merchant tools, SaatMoney/KHQR, delayed-payment reconciliation bullets and an "Explore Saat Menu →" dialog trigger; verified employment (Chrong Baitong Restaurant — Graphic Designer; Restaurant Service Staff), CV-listed engineering/collaborative projects, a compact recruiter-friendly internship availability panel (available for internship; seeking Full-Stack / Backend Development; start February 2027; 12 weeks; Phnom Penh, Cambodia; On-site preferred, open to hybrid; graduation 2027 expected; Khmer/English; Email me and View CV actions), and ITC education. Unconfirmed details are tracked in `MISSING-CONTENT.md`.
+- Skills section: 10 core technologies, category tabs (Core, Frontend, Backend, Database, DevOps, Other), per-skill evidence panel, and an expandable full collection grouped by category. Logos are monochrome by default with brand-color treatment on hover, focus, or selection; no proficiency percentages.
+- Engineering notes: four bilingual accordion notes with reading times — handling delayed payment confirmations in a restaurant ordering system (Saat Menu, public-safe conceptual lifecycle and reconciliation), binary portrait (real `scripts/portrait.js` excerpt), bilingual static page (real `index.js` excerpt), and booking-window rules across layers plus backup/restore checks (conceptual, no proprietary code). Open state survives language changes.
+- About copy grounded in verified background; unverified timeline dates and claims are not shown.
+- CV viewer with local PDF.js, fit-to-screen, zoom, open in new tab, and download (`Davin_Vatanak_CV.pdf`); graceful fallback links if PDF rendering fails.
+- Contact: professional internship-seeking copy; Email me (prefilled subject "Software Engineering Internship Opportunity – February 2027"), Copy email with clipboard → `execCommand` fallback → selected-text failure message, View CV, Download CV, GitHub/LinkedIn links, Phnom Penh clock. The public LinkedIn URL stays linked; no verification status is displayed.
+- Accessibility: skip link, visible focus states, semantic landmarks and headings, labelled controls, `aria-live` status, native modal dialogs with Escape and focus restoration, CV viewer focus trap, 44px touch targets for key mobile controls, `prefers-reduced-motion` support.
+- Quiet touches: command palette (`Ctrl+K` / `Cmd+K`), floating section dock that tucks away on intentional downward scroll and returns on upward scroll or keyboard focus, scroll progress, dark/light theme-color meta. The dock respects safe-area insets, hides while dialogs are open, and disables transitions for reduced motion.
 
-<img src="https://i.ibb.co/1dD8Mky/Screenshot-from-2021-08-28-14-38-30.png" alt="Dopefolio Audits" width="100%" />
+## Deployment
 
-<br/>
-<br/>
+Deploy the repository root to any static host (GitHub Pages, Netlify, Vercel). No build command is needed for the current plain-CSS version.
 
-## Test the template with different colors on the playground link 🚀
+Before publishing:
 
-## [Playground Link](https://dopefolio-playground.netlify.app) 🔗
+- Set the real site URL, then add `<link rel="canonical">`, `og:url`, and absolute `og:image` / `twitter:image` URLs. They are currently relative (or absent) because no deployment URL is verified; `https://davinvatanak.github.io/Portfolio/` returned 404 at review time.
+- Add a `sitemap.xml` once the canonical URL is known and reference it from `robots.txt`.
+- Social crawlers generally require absolute image URLs, so link previews may not render until step 1 is done.
+- `screenshots/`, `REPOSITORY-INVENTORY.md`, `.claude/`, `node_modules/`, and `debug.log` are local/dev artifacts and are ignored by Git. Deploy from tracked files only.
 
-<div align="center">
-  <img src="https://i.postimg.cc/xjsqN9GG/ezgif-com-gif-maker-2.gif" alt="Dopefolio Playground" width="100%" />
-  <br>
-</div>
+## Verification
 
-<br/>
-
-----
-
-<br/>
-
-## Technologies used 🛠️
-
-- **HTML** 🚀
-- **CSS** 🚀
-- **JavaScript** 🚀
-- **SASS** 🚀
-
----
-
-<br/>
-
-## How To Use 🔧
-
-From your command line, first clone Dopefolio:
+Run from the repo root:
 
 ```bash
-# Clone this repository
-$ git clone https://github.com/rammcodes/dopefolio
-
-# Go into the repository
-$ cd dopefolio
-
-# Remove current origin repository
-$ git remote remove origin
+node scripts/check-content.mjs
+node --check index.js
+node --check js/internship-config.js
+node --check js/showcases.js
+node --check js/notes.js
+node --check js/beyond.js
+node --check js/skills.js
+node --check js/cv-viewer.js
+node --check js/private-projects.js
+node --check js/tech-icons.js
+node --check scripts/portrait.js
 ```
 
-<br/>
+`check-content.mjs` asserts the project counts (14 public repositories, 9 bilingual private projects, 23 total), the core skills count range (8–12), registry/logo integrity (77 unique monochrome logos, 20 color marks), publication-safety of private entries, project technologies resolving to icons, CV filename references in the viewer, and the internship config (confirmed February 2027 start, 12-week duration, contact email/subject, and confirmed role and work preferences).
 
-Then you can install the dependencies
+Browser checks were run with headless Chromium, Firefox, and WebKit (Playwright) against a local static server; the harness lives outside the repo and is not committed. They cover desktop and mobile widths 320–1920, both themes and languages, archive filtering/search/pagination/empty state, all 23 project dialogs, featured walkthroughs, command palette, theme/language persistence, mobile menu, CV viewer fit/zoom/download, copy-email success/fallback/failure, keyboard focus restoration, reduced motion, contrast and overflow. Feature checks also cover the experience section, notes accordions (real code excerpts, open state across language toggle), all three architecture diagrams, expandable challenge/solution entries, the gallery lightbox (open, next/previous, arrow keys, Escape, backdrop, focus restore, Khmer labels), and the case-study dialogs and notes at 320–1920 in both languages and themes. Earlier runs: 64/64 core checks, 19/19 archive/feature checks, 85/85 new-feature checks; screenshots are in `screenshots/final-review/` (ignored by Git).
 
-Using NPM:
+Final refinement round (30 December 2026): `refine-test.cjs` passed 112/112 checks in Chromium — featured order (Saat Menu, Angkor Odyssey, Cookie Shop Storefront), Saat card facts and "Illustrative demo" label, Saat case-study sections, two-path payment workflow with text alternative and no QR/image, architecture lanes without unverified platform-staff wording, experience link opening the Saat dialog and focus return on Escape, four notes with the delayed-payment note first, all six Saat archive search aliases, 23 unique projects across five pages, 36 width × language × theme overflow combinations (320, 375, 390, 430, 768, 1024, 1280, 1440, 1920), Saat dialog overflow at 320/390, CV viewer smoke, mobile hero order and first-viewport CTA, touch hint, carousel controls/dots/ArrowRight, dock hide/reveal with 24px/12px thresholds, 10px jitter tolerance, focus retention, dialog hiding and reduced motion. A separate cross-browser smoke (`browser-smoke.cjs`) passed 13/13 checks in Chromium, Firefox 1589, and Playwright WebKit. Before/after screenshots are in `screenshots/refinement/` (ignored by Git).
 
-```bash
-# Install dependencies
-$ npm install
+Missing or unverified content is tracked in [`MISSING-CONTENT.md`](MISSING-CONTENT.md).
 
-# Listen to changes in CSS Preprocessor files ( SASS files )
-$ npm run compile:scss
-```
+Not verified:
 
-Once you run `npm run compile:scss`, then open the `index.html` inside your favorite browser or using the live server extension.
+- Lighthouse scores (not run).
+- Real Safari (WebKit was exercised through Playwright's WebKit build), physical mobile devices, and manual screen-reader passes.
+- LinkedIn URL via command line (returned HTTP 999 bot-protection response); GitHub profile and Angkor Odyssey returned 200.
+- Live deployment URL, canonical URL, absolute social image, and sitemap (blocked on hosting URL).
+- `REPOSITORY-INVENTORY.md` remains a local reference for the private-repository audit; it is intentionally untracked.
 
-<br>
+## Public CV
 
----
-
-<br>
-
-## Template Instructions:
-
-## Step 1 - STYLES
-
-Make sure you have started the SASS to CSS compilation by running
-
-```bash
-$ npm run compile:scss
-```
-
-Change the color theme of the website.
-
-Go to `sass/abstracts/_variables.scss` and change the value of this sass variable called `$themeClrPrimary` to your preferred HEX color.
-
-```scss
-// Default value
-$themeClrPrimary: #0062b9;
-```
-
-**NOTE**: I highly recommend to checkout the [Dopefolio Playground Link](https://dopefolio-playground.netlify.app) to test the template with different colors and see which color do you like the most.
-
-<br/>
-
----
-
-<br/>
-
-## Step 2 - Homepage
-
-Go to `/index.html` and fill your information, there are 6 sections:
-
-### Header of Homepage
-
-- On `.header__logo-img`, Add your own Image, Better if the background of the image is transparent so the background can match the theme color. To remove the background of your image, you can visit remove.bg where you can upload your image and it will remove the background of it.
-- On `.header__logo-sub`, Add your own Name.
-
-```html
-<!-- **** Header of Homepage **** -->
-<header class="header">
-  <div class="header__content">
-    <div class="header__logo-container">
-      <div class="header__logo-img-cont">
-        <img
-          src="./assets/png/john-doe.png"
-          alt="Ram Maheshwari Logo Image"
-          class="header__logo-img"
-        />
-      </div>
-      <span class="header__logo-sub">John Doe</span>
-    </div>
-    <div class="header__main">
-      <ul class="header__links">
-        <li class="header__link-wrapper">
-          <a href="./" class="header__link"> Home </a>
-        </li>
-        <li class="header__link-wrapper">
-          <a href="./#about" class="header__link">About </a>
-        </li>
-        <li class="header__link-wrapper">
-          <a href="./#projects" class="header__link"> Projects </a>
-        </li>
-        <li class="header__link-wrapper">
-          <a href="./#contact" class="header__link"> Contact </a>
-        </li>
-      </ul>
-      <div class="header__main-ham-menu-cont">
-        <img
-          src="./assets/svg/ham-menu.svg"
-          alt="hamburger menu"
-          class="header__main-ham-menu"
-        />
-      </div>
-    </div>
-  </div>
-  <div class="header__sm-menu">
-    <div class="header__sm-menu-content">
-      <ul class="header__sm-menu-links">
-        <li class="header__sm-menu-link">
-          <a href="./"> Home </a>
-        </li>
-
-        <li class="header__sm-menu-link">
-          <a href="./#about"> About </a>
-        </li>
-
-        <li class="header__sm-menu-link">
-          <a href="./#projects"> Projects </a>
-        </li>
-
-        <li class="header__sm-menu-link">
-          <a href="./#contact"> Contact </a>
-        </li>
-      </ul>
-    </div>
-  </div>
-</header>
-<!-- END Header -->
-```
-
-### Hero Section of Homepage
-
-- On `.heading-primary`, put your custom title.
-- On `.text-primary`, put a short description about yourself.
-- On `.home-hero__social-icon-link`, fill the href attribute with a link related to your social media account.
-
-```html
-<!-- **** Hero Section of Homepage **** -->
-<section class="home-hero">
-  <div class="home-hero__content">
-    <h1 class="heading-primary">Hey, My name is John Doe</h1>
-    <div class="home-hero__info">
-      <p class="text-primary">
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic facilis
-        tempora explicabo quae quod deserunt eius sapiente solutions for complex
-        problems
-      </p>
-    </div>
-    <div class="home-hero__cta">
-      <a href="./#projects" class="btn btn--bg">Projects</a>
-    </div>
-  </div>
-  <div class="home-hero__socials">
-    <div class="home-hero__social">
-      <a href="#" class="home-hero__social-icon-link">
-        <img
-          src="./assets/png/linkedin-ico.png"
-          alt="icon"
-          class="home-hero__social-icon"
-        />
-      </a>
-    </div>
-    <div class="home-hero__social">
-      <a href="#" class="home-hero__social-icon-link">
-        <img
-          src="./assets/png/github-ico.png"
-          alt="icon"
-          class="home-hero__social-icon"
-        />
-      </a>
-    </div>
-    <div class="home-hero__social">
-      <a href="#" class="home-hero__social-icon-link">
-        <img
-          src="./assets/png/twitter-ico.png"
-          alt="icon"
-          class="home-hero__social-icon"
-        />
-      </a>
-    </div>
-    <div class="home-hero__social">
-      <a href="#" class="home-hero__social-icon-link">
-        <img
-          src="./assets/png/yt-ico.png"
-          alt="icon"
-          class="home-hero__social-icon"
-        />
-      </a>
-    </div>
-    <div class="home-hero__social">
-      <a
-        href="#"
-        class="home-hero__social-icon-link home-hero__social-icon-link--bd-none"
-      >
-        <img
-          src="./assets/png/insta-ico.png"
-          alt="icon"
-          class="home-hero__social-icon"
-        />
-      </a>
-    </div>
-  </div>
-  <div class="home-hero__mouse-scroll-cont">
-    <div class="mouse"></div>
-  </div>
-</section>
-<!-- /END Hero Section -->
-```
-
-### About Section
-
-- On `.heading-sec__sub`, put a short description about the section.
-- On `.about__content-details-para`, put your details here and use `<strong></strong>` tag to highlight specific keywords.
-- On `.skills__skill`, mention your skill one by one.
-
-```html
-<!-- **** About Section of Homepage **** -->
-<section id="about" class="about sec-pad">
-  <div class="main-container">
-    <h2 class="heading heading-sec heading-sec__mb-med">
-      <span class="heading-sec__main">About Me</span>
-      <span class="heading-sec__sub">
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic facilis
-        tempora explicabo quae quod deserunt eius sapiente
-      </span>
-    </h2>
-    <div class="about__content">
-      <div class="about__content-main">
-        <h3 class="about__content-title">Get to know me!</h3>
-        <div class="about__content-details">
-          <p class="about__content-details-para">
-            Hey! It's
-            <strong>John Doe</strong>
-            and I'm a <strong> Frontend Web Developer </strong> located in Los
-            Angeles. I've done
-            <strong> remote </strong>
-            projects for agencies, consulted for startups, and collaborated with
-            talented people to create
-            <strong>digital products </strong>
-            for both business and consumer use.
-          </p>
-          <p class="about__content-details-para">
-            I'm a bit of a digital product junky. Over the years, I've used
-            hundreds of web and mobile apps in different industries and
-            verticals. Feel free to
-            <strong>contact</strong> me here.
-          </p>
-        </div>
-        <a href="./#contact" class="btn btn--med btn--theme dynamicBgClr"
-          >Contact</a
-        >
-      </div>
-      <div class="about__content-skills">
-        <h3 class="about__content-title">My Skills</h3>
-        <div class="skills">
-          <div class="skills__skill">HTML</div>
-          <div class="skills__skill">CSS</div>
-          <div class="skills__skill">JavaScript</div>
-          <div class="skills__skill">React</div>
-          <div class="skills__skill">SASS</div>
-          <div class="skills__skill">GIT</div>
-          <div class="skills__skill">Shopify</div>
-          <div class="skills__skill">Wordpress</div>
-          <div class="skills__skill">Google ADS</div>
-          <div class="skills__skill">Facebook Ads</div>
-          <div class="skills__skill">Android</div>
-          <div class="skills__skill">IOS</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- END About Section -->
-```
-
-### Projects
-
-- On `.heading-sec__sub`, put a short description about the section.
-- `.projects__row` is the row for each project in your portfolio.
-- One `.projects__row` for each project in your portfolio ( so for example, if you have 3 projects then you need 3 `.projects__row` one by one).
-
-- Inside each `projects__row`, there are 4 main elements.
-
-  - Project Image is located at `.projects__row-img` where you can add the URL for your project mockup/image. You can use websites like [Media Modifier](https://mediamodifier.com/) and [SmartMockups](https://smartmockups.com) to generate mockups for free. Just make sure to crop the extra white space around your mockup so the mockups can look bigger and the size of the mockup file will be less.
-
-  - `.projects__row-content-title` is where you need to add your Project title.
-  - `.projects__row-content-desc` is where you need to add a short 2-3 lines description of your project. As there's going to be a separate page for each project so there you can add all the details for each project on the specific project page.
-  - The Anchor tag ( **Case Study** button) on press will take you to the details page for each project ( For example: If you click the **Case Study** button of Project 1 then it will take you to the `project-1.html` file where you will have all the details about that particular project).
-
-Currently, I have already added a separate for each project ( considering there are 3 projects ) the file names are `project-1.html`, `project-2.html`, and `project-3.html`. They all contain the same code only the project title, description and image will change. If you like to add more projects then you can just create a new file for it and paste the same code that we have in `project-1.html` as the code is going to be the same and the only thing that you need to change is the data inside each project.
-
-```html
-<!-- **** Projects Section of Homepage **** -->
-<section id="projects" class="projects sec-pad">
-  <div class="main-container">
-    <h2 class="heading heading-sec heading-sec__mb-bg">
-      <span class="heading-sec__main">Projects</span>
-      <span class="heading-sec__sub">
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic facilis
-        tempora explicabo quae quod deserunt eius sapiente
-      </span>
-    </h2>
-
-    <div class="projects__content">
-      <div class="projects__row">
-        <div class="projects__row-img-cont">
-          <img
-            src="./assets/jpeg/project-mockup-example.jpeg"
-            alt="Software Screenshot"
-            class="projects__row-img"
-            loading="lazy"
-          />
-        </div>
-        <div class="projects__row-content">
-          <h3 class="projects__row-content-title">Project 1</h3>
-          <p class="projects__row-content-desc">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic facilis
-            tempora, explicabo quae quod deserunt eius sapiente praesentium.
-          </p>
-          <a
-            href="./project-1.html"
-            class="btn btn--med btn--theme dynamicBgClr"
-            target="_blank"
-            >Case Study</a
-          >
-        </div>
-      </div>
-      <div class="projects__row">
-        <div class="projects__row-img-cont">
-          <img
-            src="./assets/jpeg/project-mockup-example.jpeg"
-            alt="Software Screenshot"
-            class="projects__row-img"
-            loading="lazy"
-          />
-        </div>
-        <div class="projects__row-content">
-          <h3 class="projects__row-content-title">Project 2</h3>
-          <p class="projects__row-content-desc">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic facilis
-            tempora, explicabo quae quod deserunt eius sapiente praesentium.
-          </p>
-          <a
-            href="./project-2.html"
-            class="btn btn--med btn--theme dynamicBgClr"
-            target="_blank"
-            >Case Study</a
-          >
-        </div>
-      </div>
-      <div class="projects__row">
-        <div class="projects__row-img-cont">
-          <img
-            src="./assets/jpeg/project-mockup-example.jpeg"
-            alt="Software Screenshot"
-            class="projects__row-img"
-            loading="lazy"
-          />
-        </div>
-        <div class="projects__row-content">
-          <h3 class="projects__row-content-title">Project 3</h3>
-          <p class="projects__row-content-desc">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic facilis
-            tempora, explicabo quae quod deserunt eius sapiente praesentium.
-          </p>
-          <a
-            href="./project-3.html"
-            class="btn btn--med btn--theme dynamicBgClr"
-            target="_blank"
-            >Case Study</a
-          >
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- END Projects Section -->
-```
-
-### Contact Section
-
-- On `.heading-sec__sub`, put a short description about the section.
-- `.contact__form-field` is the field inside form. Currently, there are 3 fields but you can add more fields as per your need but just make sure to change the name of **label** and **input/textarea** inside it.
-
-If you like to know how to submit forms so you can receive the form details in your email then highly recommend using **formspree.io** as it's easier to set up and free to use. If you are using **Netlify** to host the site then Netlify has an inbuilt form receiver which you can use instead of **formspree**.
-
-```html
-<!-- **** Contact Section of Homepage **** -->
-<section id="contact" class="contact sec-pad dynamicBg">
-  <div class="main-container">
-    <h2 class="heading heading-sec heading-sec__mb-med">
-      <span class="heading-sec__main heading-sec__main--lt">Contact</span>
-      <span class="heading-sec__sub heading-sec__sub--lt">
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Hic facilis
-        tempora explicabo quae quod deserunt eius sapiente
-      </span>
-    </h2>
-    <div class="contact__form-container">
-      <form action="#" class="contact__form">
-        <div class="contact__form-field">
-          <label class="contact__form-label" for="name">Name</label>
-          <input
-            required
-            placeholder="Enter Your Name"
-            type="text"
-            class="contact__form-input"
-            name="name"
-            id="name"
-          />
-        </div>
-        <div class="contact__form-field">
-          <label class="contact__form-label" for="email">Email</label>
-          <input
-            required
-            placeholder="Enter Your Email"
-            type="text"
-            class="contact__form-input"
-            name="email"
-            id="email"
-          />
-        </div>
-        <div class="contact__form-field">
-          <label class="contact__form-label" for="message">Message</label>
-          <textarea
-            required
-            cols="30"
-            rows="10"
-            class="contact__form-input"
-            placeholder="Enter Your Message"
-            name="message"
-            id="message"
-          ></textarea>
-        </div>
-        <button type="submit" class="btn btn--theme contact__btn">
-          Submit
-        </button>
-      </form>
-    </div>
-  </div>
-</section>
-<!-- END Contact Section -->
-```
-
-
-
-### Footer Section
-
-- Inside h4 tag with the class `heading heading-sm text-lt` add your name.
-- On `.main-footer__short-desc` put a short description about yourself.
-- On Anchor tag inside `.main-footer__social-cont`, fill the href attribute with a link related to your social media account.
-
-```html
-<!-- **** Footer Section **** -->
-<footer class="main-footer">
-  <div class="main-container">
-    <div class="main-footer__upper">
-      <div class="main-footer__row main-footer__row-1">
-        <h2 class="heading heading-sm main-footer__heading-sm">
-          <span>Social</span>
-        </h2>
-        <div class="main-footer__social-cont">
-          <a target="_blank" rel="noreferrer" href="#">
-            <img
-              class="main-footer__icon"
-              src="./assets/png/linkedin-ico.png"
-              alt="icon"
-            />
-          </a>
-          <a target="_blank" rel="noreferrer" href="#">
-            <img
-              class="main-footer__icon"
-              src="./assets/png/github-ico.png"
-              alt="icon"
-            />
-          </a>
-          <a target="_blank" rel="noreferrer" href="#">
-            <img
-              class="main-footer__icon"
-              src="./assets/png/twitter-ico.png"
-              alt="icon"
-            />
-          </a>
-          <a target="_blank" rel="noreferrer" href="#">
-            <img
-              class="main-footer__icon"
-              src="./assets/png/yt-ico.png"
-              alt="icon"
-            />
-          </a>
-          <a target="_blank" rel="noreferrer" href="#">
-            <img
-              class="main-footer__icon main-footer__icon--mr-none"
-              src="./assets/png/insta-ico.png"
-              alt="icon"
-            />
-          </a>
-        </div>
-      </div>
-      <div class="main-footer__row main-footer__row-2">
-        <h4 class="heading heading-sm text-lt">John Doe</h4>
-        <p class="main-footer__short-desc">
-          Lorem ipsum dolor sit amet consectetur adipisicing elit facilis
-          tempora explicabo quae quod deserunt
-        </p>
-      </div>
-    </div>
-
-    <div class="main-footer__lower">
-      &copy; Copyright 2021. Made by
-      <a rel="noreferrer" target="_blank" href="https://rammaheshwari.com"
-        >Ram Maheshwari</a
-      >
-    </div>
-  </div>
-</footer>
-<!-- END Footer Section -->
-```
-
-<br/>
-
----
-
-<br/>
-
-## Step 3 - Project Page
-
-Each project will have its own Page. The project page will have important details about the project like the Project Title, Description, Technologies, Project Links, etc.
-
-### Project Hero Section
-
-- On `.heading-primary` add the Project Title.
-- On `.text-primary` add a short description about the Project.
-- On Anchor Tag that says **Live Link** with class `btn btn--bg`, add the Project Live Link as the value for the href attribute.
-
-<!-- **** Project Section **** -->
-
-```html
-<section class="project-cs-hero">
-  <div class="project-cs-hero__content">
-    <h1 class="heading-primary">Project 1</h1>
-    <div class="project-cs-hero__info">
-      <p class="text-primary">
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Dignissimos in
-        numquam incidunt earum quaerat cum fuga, atque similique natus nobis
-        sit.
-      </p>
-    </div>
-    <div class="project-cs-hero__cta">
-      <a href="#" class="btn btn--bg" target="_blank">Live Link</a>
-    </div>
-  </div>
-</section>
-```
-
-<!-- **** END Project Hero Section **** -->
-
-### Project Details Section
-
-- On `.project-details__showcase-img`, change the value of **src** to the location/link of Project Mockup.
-- On `.project-details__desc-para` to add a detailed paragraph describing your project. Use multiple `.project-details__desc-para` elements for multiple paragraphs.
-- On `.skills` mention the skills that were used to build the project inside `.skills__skill` to mention each skill.
-- On Anchor Tag that says **Live Link** with class `btn btn--med btn--theme project-details__links-btn`, add the Project Live Link as the value for the href attribute.
-- On Anchor Tag that says **Code Link** with class `btn btn--med btn--theme-inv project-details__links-btn`, add the Project's Code Link ( Repository Link ) as the value for the href attribute.
-
-<!-- **** Project Details Section **** -->
-
-```html
-<section class="project-details">
-  <div class="main-container">
-    <div class="project-details__content">
-      <div class="project-details__showcase-img-cont">
-        <img
-          src="./assets/jpeg/project-mockup-example.jpeg"
-          alt="Project Image"
-          class="project-details__showcase-img"
-        />
-      </div>
-      <div class="project-details__content-main">
-        <div class="project-details__desc">
-          <h3 class="project-details__content-title">Project Overview</h3>
-          <p class="project-details__desc-para">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque alias
-            tenetur minus quaerat aliquid, aut provident blanditiis, deleniti
-            aspernatur ipsam eaque veniam voluptatem corporis vitae mollitia
-            laborum corrupti ullam rem. Lorem ipsum dolor sit amet consectetur
-            adipisicing elit. Neque alias tenetur minus quaerat aliquid, aut
-            provident blanditiis, deleniti aspernatur ipsam eaque veniam
-            voluptatem corporis vitae mollitia laborum corrupti ullam rem?
-          </p>
-          <p class="project-details__desc-para">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque alias
-            tenetur minus quaerat aliquid, aut provident blanditiis, deleniti
-            aspernatur ipsam eaque veniam voluptatem corporis vitae mollitia
-            laborum corrupti ullam rem?
-          </p>
-        </div>
-        <div class="project-details__tools-used">
-          <h3 class="project-details__content-title">Tools Used</h3>
-          <div class="skills">
-            <div class="skills__skill">HTML</div>
-            <div class="skills__skill">CSS</div>
-            <div class="skills__skill">JavaScript</div>
-            <div class="skills__skill">React</div>
-            <div class="skills__skill">SASS</div>
-            <div class="skills__skill">GIT</div>
-            <div class="skills__skill">Shopify</div>
-            <div class="skills__skill">Wordpress</div>
-            <div class="skills__skill">Google ADS</div>
-            <div class="skills__skill">Facebook Ads</div>
-            <div class="skills__skill">Android</div>
-            <div class="skills__skill">IOS</div>
-          </div>
-        </div>
-        <div class="project-details__links">
-          <h3 class="project-details__content-title">See Live</h3>
-          <a
-            href="#"
-            class="btn btn--med btn--theme project-details__links-btn"
-            target="_blank"
-            >Live Link</a
-          >
-          <a
-            href="#"
-            class="btn btn--med btn--theme-inv project-details__links-btn"
-            target="_blank"
-            >Code Link</a
-          >
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-```
-
-<!-- **** END Project Details Section **** -->
-
-<br>
-
----
-
-<br>
-
-
-## Deployment 📦
-
-Once you have done with your setup. You need to put your website online!
-
-I highly recommend to use [Netlify](https://netlify.com) to achieve this on the EASIEST WAY
-
-Whenever you wanna host a new site on Netlify. You will need to press the **Create New Site** button from the Netlify's dashboard once you login into Netlify.
-
-Once you press the **Create Site Button** then you will have to follow the 3 steps:
-
-1. You will have to select your Github account.
-
-2. Then select the Repository which you wanna host, in this case its your Portfolio website ( Clone of Dopefolio )
-
-3. In the 3rd step, you will have to modify the **Site settings and deploy**, keep everything as it is but just make sure to modify the **Build command** and set its value to **npm run build** and then modify the **Publish directory** and set its value to **/** as shown in the  **image** below
-
-<div align="center">
-  <img src="https://i.ibb.co/hDTTrPB/Set-Build-Command-to.png" alt="Dopefolio Build Command Example and Publish Directory Value" width="100%" />
-  <br>
-</div>
-
-<br>
-
-Then hit the **Deploy site** button and your **Portfolio Site** is live 🥳
-
-<br>
-
----
-
-<br>
-
-## Give a Star ⭐
-
-If you like this project then give it a **Github** star by pressing the **Star** button ⭐
-
-<br>
-
----
-
-<br>
-
-## Author 👨‍💻
-
-- **Ram Maheshwari** - **[Linkedin](https://linkedin.com/in/rammcodes)**, **[Instagram](https://instagram.com/rammcodes_)**, **[Twitter](https://twitter.com/rammcodes)**, **[Github](https://github.com/rammcodes)**, **[Portfolio](https://rammaheshwari.com)**  
-
-<br>
-
-#### Note: 
-I'm currently looking for good **Job Opportunities** both **Remote ( Worldwide )** and **On-Site ( Anywhere in India )**. So, if you have a good opportunity that matches my skills experience then you can contact me on my **[Linkedin](https://linkedin.com/in/rammcodes)** or my email id **rammcodes@gmail.com** 🙌
-
-
-<br>
-
----
-
-<br>
-
-## Special Thanks ❤️
-
-Special thanks to [Jacobo Martínez](https://github.com/cobidev) for inspiring me to create something useful for the Developer Community. **Jacobo** is the creator of [Simplefolio](https://github.com/cobidev/simplefolio) which is another great Portfolio website Template for Developers. Check it out and show him some love ❤️
-
-<br>
-
----
-
-<br>
-
-## License 📄
-
-This project is licensed under the  **GPL-3.0** License - see the [LICENSE](LICENSE) file for details
-
+Use Davin_Vatanak_Public_CV.pdf for the viewer and downloads. Keep the original Davin_Vatanak_CV.pdf outside the published folder because it contains private contact details. The public edition follows the updated Junior Full-Stack Developer CV and includes the Saat R&D Center internship.

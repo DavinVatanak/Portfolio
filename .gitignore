@@ -123,3 +123,12 @@ dist
 .pnp.*
 
 # End of https://www.toptal.com/developers/gitignore/api/node
+
+# Local review artifacts and tooling
+screenshots/
+.claude/
+REPOSITORY-INVENTORY.md
+Thumbs.db
+.DS_Store
+# Private CV with direct contact and reference details
+/Davin_Vatanak_CV.pdf

@@ -1,329 +1,369 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <title>Davin Vatanak | Portfolio</title>
-    <meta name="description" content="Portfolio of Davin Vatanak, Full-Stack Developer & Network Engineer" />
-
-    <link rel="stylesheet" href="css/style.css" />
-
-    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f7f5" />
+    <meta name="description" content="Davin Vatanak is a Full-Stack Developer and fifth-year engineering student at ITC Cambodia. During his internship at Saat R&D Center he built Saat Menu ordering features and integrated KHQR payments. Available for a 12-week internship from February 2027." />
+    <meta name="author" content="Davin Vatanak" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Davin Vatanak — Full-Stack Developer" />
+    <meta property="og:description" content="Full-Stack Developer Intern at Saat R&D Center (2026). Fifth-year ITC student, available for a 12-week internship from February 2027." />
+    <meta property="og:image" content="assets/jpeg/davin-vatanak-portrait.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Davin Vatanak — Full-Stack Developer" />
+    <meta name="twitter:description" content="Full-Stack Developer Intern at Saat R&D Center (2026). Fifth-year ITC student, available for a 12-week internship from February 2027." />
+    <meta name="twitter:image" content="assets/jpeg/davin-vatanak-portrait.jpg" />
+    <title>Davin Vatanak — Full-Stack Developer</title>
+    <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="preload" as="image" href="assets/jpeg/davin-vatanak-portrait.jpg" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"Person","name":"Davin Vatanak","url":"https://github.com/DavinVatanak","jobTitle":"Full-Stack Developer","description":"Full-Stack Developer and fifth-year engineering student at ITC Cambodia. Interned at Saat R&D Center building restaurant ordering and KHQR payment features. Available for a 12-week software engineering internship starting February 2027.","address":{"@type":"PostalAddress","addressLocality":"Phnom Penh","addressCountry":"KH"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Institute of Technology of Cambodia"},"seeks":{"@type":"Demand","name":"Full-Stack Developer Intern"},"sameAs":["https://github.com/DavinVatanak","https://www.linkedin.com/in/davin-vatanak"]}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700;900&display=swap"
-      rel="stylesheet"
-    />
-
-    <style>
-      .timeline { border-left: 3px solid #0088cc; padding-left: 3rem; margin-top: 4rem; position: relative; }
-      .timeline-item { position: relative; margin-bottom: 4rem; }
-      .timeline-item::before { content: ""; position: absolute; left: -3.9rem; top: 0.5rem; width: 1.6rem; height: 1.6rem; background: #0088cc; border-radius: 50%; outline: 3px solid #fff; }
-      .timeline-date { font-weight: 700; color: #0088cc; font-size: 1.6rem; margin-bottom: 0.5rem; display: inline-block; background: rgba(0, 136, 204, 0.1); padding: 0.5rem 1.5rem; border-radius: 5rem; }
-      .timeline-title { font-size: 2.2rem; font-weight: 700; color: #111; margin-top: 1.5rem; margin-bottom: 0.5rem; }
-      .timeline-desc { font-size: 1.6rem; color: #555; line-height: 1.7; }
-    </style>
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Davin Vatanak | Full-Stack Developer" />
-    <meta property="og:description" content="I am a 4th-year engineering student specializing in full-stack web development. View my projects, skills, and resume here." />
-    
-    <meta property="og:url" content="https://your-custom-name.netlify.app/" /> 
-    
-    <meta property="og:image" content="https://your-custom-name.netlify.app/assets/jpeg/Davin_Vatanak(e20220234).jpg" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Khmer:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <script>
+      (() => {
+        try {
+          const theme = localStorage.getItem('davin-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          const lang = localStorage.getItem('davin-lang') || 'en';
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.lang = lang;
+        } catch (_) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/portrait.css" />
+    <link rel="stylesheet" href="css/private-projects.css" />
+    <link rel="stylesheet" href="css/technologies.css?v=3" />
+    <link rel="stylesheet" href="css/skills.css?v=2" />
+    <link rel="stylesheet" href="css/beyond.css?v=4" />
+    <link rel="stylesheet" href="css/mobile-review.css?v=4" />
+    <link rel="stylesheet" href="css/angkor-odyssey.css" />
+    <link rel="stylesheet" href="css/cv-viewer.css" />
   </head>
   <body>
-    <header class="header">
-      <div class="header__content">
-        <div class="header__logo-container">
-          <span class="header__logo-sub">Davin Vatanak</span>
-        </div>
-        <div class="header__main">
-          <ul class="header__links">
-            <li class="header__link-wrapper">
-              <a href="./index.html" class="header__link"> Home </a>
-            </li>
-            <li class="header__link-wrapper">
-              <a href="./index.html#about" class="header__link">About </a>
-            </li>
-            <li class="header__link-wrapper">
-              <a href="./index.html#projects" class="header__link"> Projects </a>
-            </li>
-            <li class="header__link-wrapper">
-              <a href="./index.html#contact" class="header__link"> Contact </a>
-            </li>
-          </ul>
-          <div class="header__main-ham-menu-cont">
-            <img
-              src="./assets/svg/ham-menu.svg"
-              alt="hamburger menu"
-              class="header__main-ham-menu"
-            />
-            <img
-              src="./assets/svg/ham-menu-close.svg"
-              alt="hamburger menu close"
-              class="header__main-ham-menu-close d-none"
-            />
-          </div>
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+    <header class="site-header" data-header>
+      <div class="shell nav-wrap">
+        <a class="brand" href="#top" aria-label="Davin Vatanak home">
+          <span class="brand-mark" aria-hidden="true"><b>0</b><b>1</b><b>0</b><b>1</b></span>
+          <span>Davin Vatanak</span>
+        </a>
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a href="#about" data-i18n="nav.about">About</a>
+          <a href="#work" data-i18n="nav.work">Work</a>
+          <a href="#journey" data-i18n="nav.experience">Experience</a>
+          <a href="#skills" data-i18n="nav.skills">Skills</a>
+          <a href="#notes" data-i18n="nav.notes">Notes</a>
+          <a href="#contact" data-i18n="nav.contact">Contact</a>
+        </nav>
+        <div class="nav-tools">
+          <button class="icon-button language-toggle" type="button" data-language aria-label="Switch language">ខ្មែរ</button>
+          <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Toggle color theme"><span aria-hidden="true" data-header-theme-bit>0</span><span class="theme-label" data-i18n="theme.light">Light</span></button>
+          <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span><span class="sr-only" data-i18n="menu">Open menu</span></button>
         </div>
       </div>
-      <div class="header__sm-menu">
-        <div class="header__sm-menu-content">
-          <ul class="header__sm-menu-links">
-            <li class="header__sm-menu-link">
-              <a href="./index.html"> Home </a>
-            </li>
-            <li class="header__sm-menu-link">
-              <a href="./index.html#about"> About </a>
-            </li>
-            <li class="header__sm-menu-link">
-              <a href="./index.html#projects"> Projects </a>
-            </li>
-            <li class="header__sm-menu-link">
-              <a href="./index.html#contact"> Contact </a>
-            </li>
-          </ul>
-        </div>
-      </div>
+      <nav id="mobile-menu" class="mobile-nav" data-mobile-menu aria-label="Mobile navigation" hidden>
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#work" data-i18n="nav.work">Work</a>
+        <a href="#journey" data-i18n="nav.experience">Experience</a>
+        <a href="#skills" data-i18n="nav.skills">Skills</a>
+        <a href="#notes" data-i18n="nav.notes">Notes</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
     </header>
-    
-    <section class="home-hero">
-      <div class="home-hero__content">
-        
-        <div style="margin-bottom: 3rem; text-align: center;">
-          <img
-            src="./assets/jpeg/Davin_Vatanak(e20220234).jpg"
-            alt="Davin Vatanak Profile"
-            style="width: 180px; height: 180px; border-radius: 50%; object-fit: cover; box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.15); border: 4px solid #fff;"
-          />
-        </div>
 
-        <h1 class="heading-primary">My name is Davin Vatanak</h1>
-        <div class="home-hero__info">
-          <p class="text-primary">
-            I am a 4th-year engineering student specializing in full-stack web development. Currently, I am seeking an internship opportunity in Phnom Penh to apply my skills and gain hands-on experience.
-          </p>
-        </div>
-        <div class="home-hero__cta" style="display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;">
-          <a href="./#projects" class="btn btn--bg">Projects</a>
-          <a href="./DAVIN VATANAK_CURRICULM VITE.pdf" download class="btn" style="background: transparent; border: 2px solid #fff; color: #fff; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; border-radius: 5px; padding: 1.5rem 4rem; font-size: 1.6rem; transition: background 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">Download CV</a>
-        </div>
-      </div>
-      <div class="home-hero__socials">
-        <div class="home-hero__social">
-          <a href="https://www.linkedin.com/in/davin-vatanak" class="home-hero__social-icon-link">
-            <img src="./assets/png/linkedin-ico.png" alt="icon" class="home-hero__social-icon" />
-          </a>
-        </div>
-        <div class="home-hero__social">
-          <a href="https://github.com/DavinVatanak" target="_blank" class="home-hero__social-icon-link">
-            <img src="./assets/png/github-ico.png" alt="icon" class="home-hero__social-icon" />
-          </a>
-        </div>
-      </div>
-      <div class="home-hero__mouse-scroll-cont">
-        <div class="mouse"></div>
-      </div>
-    </section>
-
-    <section id="about" class="about sec-pad">
-      <div class="main-container">
-        <h2 class="heading heading-sec heading-sec__mb-med">
-          <span class="heading-sec__main">About Me</span>
-          <span class="heading-sec__sub">
-            Bridging the gap between software development and IT infrastructure to create complete digital solutions.
-          </span>
-        </h2>
-        <div class="about__content">
-          <div class="about__content-main">
-            <h3 class="about__content-title">Get to know me!</h3>
-            <div class="about__content-details">
-              <p class="about__content-details-para">
-                I am a 4th-year student in the Department of Information and Communication Engineering at the Institute of Technology of Cambodia (Expected Graduation: 2027). This portfolio presents a curated selection of my academic achievements and the full-stack projects I have developed.
-              </p>
-              <p class="about__content-details-para">
-                My technical foundation spans across modern frontend frameworks like Vue.js and robust backend architectures using NestJS and Spring Boot. I have hands-on experience building RESTful APIs, managing databases like MySQL, PostgreSQL, and Supabase, and deploying tools using Docker and Git. 
-              </p>
-              <p class="about__content-details-para">
-                Beyond writing code, my professional experience as a Graphic Designer has sharpened my eye for UI/UX, ensuring that the applications I build are not only highly functional but also visually compelling.
-              </p>
-              <p class="about__content-details-para">
-                <strong>I am currently seeking an internship opportunity in Phnom Penh</strong> to apply my technical skills, learn from experienced professionals, and contribute to real-world software development projects. If you have an opportunity that matches my background, please feel free to reach out!
-              </p>
+    <main id="main">
+      <section id="top" class="hero section-rule">
+        <div class="shell hero-grid">
+          <div class="hero-copy">
+            <div class="hero-intro">
+            <p class="eyebrow" data-internship-only><span class="pulse-dot" aria-hidden="true"></span><span data-i18n="hero.availability">Available for a 12-week internship from February 2027</span></p>
+            <h1>Full-Stack<br /><em>Developer</em></h1>
+            <p class="hero-specialty" data-i18n="beyond.specialty">Davin Vatanak · Fifth-year engineering student at ITC</p>
             </div>
-            <a href="./#contact" class="btn btn--med btn--theme dynamicBgClr">Contact</a>
-          </div>
-          <div class="about__content-skills">
-            <h3 class="about__content-title">My Skills</h3>
-            <div class="skills">
-              <div class="skills__skill" style="display: flex; gap: 1rem; align-items: center;"><i class="devicon-vuejs-plain colored" style="font-size: 2rem;"></i> Vue.js</div>
-              <div class="skills__skill" style="display: flex; gap: 1rem; align-items: center;"><i class="devicon-nestjs-plain colored" style="font-size: 2rem;"></i> NestJS</div>
-              <div class="skills__skill" style="display: flex; gap: 1rem; align-items: center;"><i class="devicon-spring-original colored" style="font-size: 2rem;"></i> Spring Boot</div>
-              <div class="skills__skill" style="display: flex; gap: 1rem; align-items: center;"><i class="devicon-html5-plain colored" style="font-size: 2rem;"></i> HTML/CSS/JS</div>
-              <div class="skills__skill" style="display: flex; gap: 1rem; align-items: center;"><i class="devicon-mysql-plain colored" style="font-size: 2rem;"></i> MySQL & PostgreSQL</div>
-              <div class="skills__skill" style="display: flex; gap: 1rem; align-items: center;"><i class="devicon-supabase-plain colored" style="font-size: 2rem;"></i> Supabase</div>
-              <div class="skills__skill" style="display: flex; gap: 1rem; align-items: center;"><i class="devicon-docker-plain colored" style="font-size: 2rem;"></i> Docker</div>
-              <div class="skills__skill" style="display: flex; gap: 1rem; align-items: center;"><i class="devicon-git-plain colored" style="font-size: 2rem;"></i> Git & GitHub</div>
-              <div class="skills__skill" style="display: flex; gap: 1rem; align-items: center;"><i class="devicon-linux-plain" style="font-size: 2rem;"></i> Linux & DevOps</div>
-              <div class="skills__skill" style="display: flex; gap: 1rem; align-items: center;"><i class="devicon-canva-original colored" style="font-size: 2rem;"></i> Graphic Design</div>
+            <p class="hero-lede" data-i18n="hero.lede">I’m a fifth-year engineering student at ITC Cambodia. During my internship at Saat R&D Center, I built restaurant ordering features and integrated KHQR payments. I also contributed to Angkor Odyssey, a live tourism platform in Cambodia.</p>
+            <div class="hero-actions">
+              <a class="button button-solid" href="#work" data-i18n="hero.projects">View selected work</a>
+              <a class="button button-line" href="Davin_Vatanak_Public_CV.pdf" data-view-cv aria-haspopup="dialog"><span data-i18n="about.cv">View CV</span> <span aria-hidden="true">↗</span></a>
             </div>
+            <p class="hero-proof"><span data-i18n="hero.proof">Live project:</span> <a href="https://angkorodyssey.com/" target="_blank" rel="noopener noreferrer">angkorodyssey.com <span aria-hidden="true">↗</span></a></p>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="experience" class="sec-pad" style="background: #f8f8f8;">
-      <div class="main-container">
-        <h2 class="heading heading-sec heading-sec__mb-med">
-          <span class="heading-sec__main">Experience & Education</span>
-          <span class="heading-sec__sub">My academic journey and professional background.</span>
-        </h2>
-        <div style="max-width: 80rem; margin: auto;">
-          <div class="timeline">
-            
-            <div class="timeline-item">
-              <div class="timeline-date">2025 - 2026</div>
-              <div class="timeline-title">Graphic Designer & Service Staff</div>
-              <div class="timeline-desc">
-                <strong>Chrong Baitong Restaurant</strong><br/>
-                Designed promotional materials including posters, menus, and business dashboards. Managed multiple design tasks under tight deadlines while handling customer transactions and team coordination during peak business hours.
-              </div>
+          <div class="hero-portrait">
+            <div class="binary-frame" data-binary-frame>
+              <p class="sr-only" id="portrait-label" data-i18n="hero.portraitLabel">Interactive binary portrait of Davin Vatanak, constructed from 0s and 1s.</p>
+              <canvas id="binary-canvas" tabindex="0" role="button" aria-label="Reveal photograph" aria-pressed="false" aria-describedby="portrait-label"></canvas>
+              <div class="binary-caption"><span>PORTRAIT / 0101</span></div>
+              <div class="binary-signature" aria-hidden="true">010<br />101<br />010</div>
             </div>
-
-            <div class="timeline-item">
-              <div class="timeline-date">2022 - Present (Expected: 2027)</div>
-              <div class="timeline-title">B.E. in Information and Communication Engineering</div>
-              <div class="timeline-desc">
-                <strong>Institute of Technology of Cambodia</strong><br/>
-                Developing a comprehensive foundation spanning full-stack web development, software engineering principles, server-side network engineering, and system architecture.
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects" class="projects sec-pad">
-      <div class="main-container">
-        <h2 class="heading heading-sec heading-sec__mb-bg">
-          <span class="heading-sec__main">Projects</span>
-          <span class="heading-sec__sub">
-            A selection of my best work, demonstrating my capabilities in full-stack frameworks and system architecture.
-          </span>
-        </h2>
-
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr)); gap: 3rem; margin-top: 4rem;">
-          
-          <div style="background: #fff; padding: 3rem; border-radius: 5px; box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px; display: flex; flex-direction: column; justify-content: space-between;">
-            <div>
-              <h3 style="font-size: 2.4rem; font-weight: 700; margin-bottom: 1.5rem; color: #111;">LocalCam E-Commerce Platform</h3>
-              <p style="font-size: 1.6rem; color: #555; line-height: 1.7; margin-bottom: 3rem;">
-                A responsive local e-commerce platform built with Vue.js. It features dynamic product browsing and integrates Supabase for secure user authentication and scalable database services to deliver a seamless shopping experience.
-              </p>
-            </div>
-            <a href="https://github.com/DavinVatanak/I4-ecommerce2025" class="btn btn--med btn--theme dynamicBgClr" target="_blank" style="align-self: flex-start;">View on GitHub</a>
-          </div>
-
-          <div style="background: #fff; padding: 3rem; border-radius: 5px; box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px; display: flex; flex-direction: column; justify-content: space-between;">
-            <div>
-              <h3 style="font-size: 2.4rem; font-weight: 700; margin-bottom: 1.5rem; color: #111;">Research Conference Management</h3>
-              <p style="font-size: 1.6rem; color: #555; line-height: 1.7; margin-bottom: 3rem;">
-                A full-stack collaborative system built using Spring Boot and Thymeleaf. It features comprehensive session management (CRUD), automated scheduling, an admin dashboard, and robust role-based access validation.
-              </p>
-            </div>
-            <a href="https://github.com/Korng12/session_management_system_team5" class="btn btn--med btn--theme dynamicBgClr" target="_blank" style="align-self: flex-start;">View on GitHub</a>
-          </div>
-
-          <div style="background: #fff; padding: 3rem; border-radius: 5px; box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px; display: flex; flex-direction: column; justify-content: space-between;">
-            <div>
-              <h3 style="font-size: 2.4rem; font-weight: 700; margin-bottom: 1.5rem; color: #111;">Khmer Digital Reading Community</h3>
-              <p style="font-size: 1.6rem; color: #555; line-height: 1.7; margin-bottom: 3rem;">
-                A full-stack book exchange platform built with Vue.js and NestJS. It includes user-to-user chat, community engagement features like comments and reviews, and optimized backend APIs using pagination and sorting.
-              </p>
-            </div>
-            <a href="https://kdrc-web.onrender.com" class="btn btn--med btn--theme dynamicBgClr" target="_blank" style="align-self: flex-start;">View Website</a>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="contact sec-pad dynamicBg">
-      <div class="main-container">
-        <h2 class="heading heading-sec heading-sec__mb-med">
-          <span class="heading-sec__main heading-sec__main--lt">Contact</span>
-          <span class="heading-sec__sub heading-sec__sub--lt">
-            Have an internship opportunity or a question? Feel free to reach out to me directly.
-          </span>
-        </h2>
-        
-        <div style="background: #fff; padding: 4rem; border-radius: 5px; box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px; max-width: 60rem; margin: auto; text-align: center;">
-          
-          <p style="font-size: 1.8rem; margin-bottom: 2rem; color: #333;">
-            <strong>Email:</strong> <br>
-            <a href="mailto:watannadavid@gmail.com" style="color: #555; text-decoration: none;">watannadavid@gmail.com</a>
-          </p>
-          
-          <p style="font-size: 1.8rem; margin-bottom: 2rem; color: #333;">
-            <strong>Phone:</strong> <br>
-            <a href="tel:+855979354020" style="color: #555; text-decoration: none;">+855 97 935 4020</a>
-          </p>
-          
-          <p style="font-size: 1.8rem; margin-bottom: 3.5rem; color: #333;">
-            <strong>Address:</strong> <br>
-            <span style="color: #555;">Sen Sok, Phnom Penh</span>
-          </p>
-
-          <div style="border-top: 1px solid #eaeaea; padding-top: 2.5rem; display: flex; justify-content: center; gap: 3rem; align-items: center; flex-wrap: wrap;">
-            
-            <a href="https://t.me/your_telegram_username" target="_blank" style="color: #333; text-decoration: none; font-size: 1.8rem; font-weight: 600; display: flex; align-items: center; gap: 1rem; transition: color 0.3s;">
-               <span style="color: #0088cc; font-size: 2.4rem;">&#10148;</span> Telegram
-            </a>
-            
-            <a href="https://github.com/DavinVatanak" target="_blank" style="color: #333; text-decoration: none; font-size: 1.8rem; font-weight: 600; display: flex; align-items: center; gap: 1rem; transition: color 0.3s;">
-               <img src="./assets/png/github-ico.png" alt="GitHub Logo" style="width: 32px; height: 32px;"> GitHub
-            </a>
-            
-            <a href="https://www.linkedin.com/in/davin-vatanak" target="_blank" style="color: #333; text-decoration: none; font-size: 1.8rem; font-weight: 600; display: flex; align-items: center; gap: 1rem; transition: color 0.3s;">
-               <img src="./assets/png/linkedin-ico.png" alt="LinkedIn Logo" style="width: 32px; height: 32px;"> LinkedIn
-            </a>
-            
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <footer class="main-footer">
-      <div class="main-container">
-        <div class="main-footer__upper">
-          <div class="main-footer__row main-footer__row-1">
-            <h2 class="heading heading-sm main-footer__heading-sm">
-              <span>Social</span>
-            </h2>
-            <div class="main-footer__social-cont">
-              <a target="_blank" rel="noreferrer" href="https://www.linkedin.com/in/davin-vatanak">
-                <img class="main-footer__icon" src="./assets/png/linkedin-ico.png" alt="LinkedIn icon" />
-              </a>
-              <a target="_blank" rel="noreferrer" href="https://github.com/DavinVatanak">
-                <img class="main-footer__icon" src="./assets/png/github-ico.png" alt="GitHub icon" />
-              </a>
-            </div>
-          </div>
-          <div class="main-footer__row main-footer__row-2">
-            <h4 class="heading heading-sm text-lt">Davin Vatanak</h4>
-            <p class="main-footer__short-desc">
-              Full-Stack Web Developer and Network Engineering student based in Phnom Penh.
+            <p class="portrait-hint">
+              <svg class="hint-icon hint-icon--hover" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V6.5a1.5 1.5 0 0 1 3 0V10"/><path d="M12 10V5.5a1.5 1.5 0 0 1 3 0V10"/><path d="M15 10.5V8a1.5 1.5 0 0 1 3 0v6.2a6 6 0 0 1-6 6h-1.4a5 5 0 0 1-3.6-1.5l-3.3-3.3a1.5 1.5 0 0 1 2.1-2.1L9 15.3"/></svg>
+              <svg class="hint-icon hint-icon--touch" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10"/><path d="M12 10V7a1.5 1.5 0 0 1 3 0v6.5"/><path d="M15 13.5v-1a1.5 1.5 0 0 1 3 0v2.4a6 6 0 0 1-6 6h-1.2a5 5 0 0 1-3.6-1.5l-3.3-3.3a1.5 1.5 0 0 1 2.1-2.1L9 16.6"/></svg>
+              <span class="hint-text hint-text--hover" data-i18n="hero.hintHover">Hover to preview · Click for full photo</span>
+              <span class="hint-text hint-text--touch" data-i18n="hero.hintTouch">Tap or drag to reveal</span>
             </p>
           </div>
         </div>
-      </div>
+      </section>
+
+      <section id="about" class="content-section">
+        <div class="shell split-grid">
+          <div class="section-intro"><p class="section-index">0 / 1</p><h2 data-i18n="about.title">About the work</h2></div>
+          <div class="section-body">
+            <p class="lead" data-i18n="about.lead">I build full-stack web tools that make everyday operations clearer, from customer ordering to tour bookings.</p>
+            <p data-i18n="about.copy">I work across React, Next.js, and Vue interfaces, NestJS and Spring Boot APIs, and PostgreSQL data models, then test and deploy what I build. My graphic design and restaurant service background shapes how I work: clear interfaces, careful detail, and attention to the people using the software.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="work" class="content-section work-section">
+        <div class="shell">
+          <div class="section-heading-row">
+            <div><p class="section-index">0 / 2</p><h2 data-i18n="work.title">Selected work</h2></div>
+            <p class="heading-note" data-i18n="beyond.tagline">Behind every 0 and 1 is a human.</p>
+          </div>
+          <div data-featured-carousel role="region" aria-labelledby="featured-title">
+            <h3 id="featured-title" class="sr-only" data-i18n="mobile.featured">Featured projects</h3>
+            <div class="featured-list" id="featured-slides" data-featured-projects></div>
+            <div class="featured-carousel-controls" data-carousel-controls hidden>
+              <button type="button" data-carousel-prev data-i18n="mobile.previous" aria-controls="featured-slides">Previous</button>
+              <div class="carousel-progress">
+                <span data-carousel-status aria-live="polite" aria-atomic="true"></span>
+                <div data-carousel-dots></div>
+              </div>
+              <button type="button" data-carousel-next data-i18n="mobile.next" aria-controls="featured-slides">Next</button>
+            </div>
+          </div>
+
+          <div class="archive-group" aria-labelledby="project-archive-title">
+            <div class="archive-heading" id="project-archive"><h3 id="project-archive-title" data-i18n="work.archive">All projects</h3><span data-project-count aria-hidden="true"></span></div>
+            <div class="work-controls">
+              <label class="search-box"><span class="sr-only" data-i18n="work.search">Search projects</span><input type="search" data-search placeholder="Search projects" data-i18n-placeholder="work.search" /></label>
+              <div class="filter-list" role="group" aria-label="Project categories" data-filters></div>
+            </div>
+            <div class="archive-tech-filter" data-archive-tech hidden><span></span><button type="button" data-clear-tech data-i18n="beyond.clearTechnology">Clear technology filter</button></div>
+            <div class="archive-list" data-project-list tabindex="-1" role="region" aria-labelledby="project-archive-title"></div>
+            <p class="archive-status" data-project-status role="status" aria-atomic="true"></p>
+            <nav class="archive-pagination" data-pagination aria-label="Project pages" hidden></nav>
+          </div>
+        </div>
+      </section>
+
+      <section id="journey" class="content-section experience-section">
+        <div class="shell">
+          <div class="section-heading-row">
+            <div><p class="section-index">0 / 3</p><h2 data-i18n="experience.title">Experience &amp; education</h2></div>
+            <p class="heading-note" data-i18n="experience.note">Where I have worked, studied, and contributed to software.</p>
+          </div>
+          <div class="experience-grid">
+            <div class="experience-main">
+              <h3 class="experience-group-title" data-i18n="experience.groupWork">Work experience</h3>
+              <ol class="experience-list">
+                <li class="experience-card is-featured" id="experience-saat">
+                  <div class="experience-card-head"><span class="experience-type" data-i18n="experience.intern">Internship</span><time data-i18n="experience.saatDates">1 July – 1 October 2026</time></div>
+                  <h4 data-i18n="experience.saatRole">Full-Stack Developer Intern</h4>
+                  <p class="experience-org">Saat R&amp;D Center</p>
+                  <ul class="experience-bullets">
+                    <li data-i18n="experience.saatBullet1">Collaborated with two developers on Saat Menu.</li>
+                    <li data-i18n="experience.saatBullet2">Built React guest checkout and ordering features.</li>
+                    <li data-i18n="experience.saatBullet3">Developed NestJS APIs and merchant management tools.</li>
+                    <li data-i18n="experience.saatBullet4">Integrated SaatMoney and KHQR payments.</li>
+                    <li data-i18n="experience.saatBullet5">Implemented payment reconciliation for delayed confirmations.</li>
+                  </ul>
+                  <button type="button" class="experience-link" data-open-project="restaurant-ordering" aria-haspopup="dialog"><span data-i18n="experience.exploreSaat">Explore Saat Menu</span> <span aria-hidden="true">→</span></button>
+                </li>
+                <li class="experience-card">
+                  <div class="experience-card-head"><span class="experience-type" data-i18n="experience.typeEmployment">Employment</span><time data-i18n="experience.dateRange">2025 – 2026</time></div>
+                  <h4 data-i18n="experience.designerRole">Graphic Designer</h4>
+                  <p class="experience-org" data-i18n="experience.designerOrg">Chrong Baitong Restaurant</p>
+                  <p data-i18n="experience.designerCopy">Designed promotional materials, including posters, menus, and dashboards, managing multiple design tasks under tight deadlines.</p>
+                  <p class="experience-bridge" data-i18n="experience.designerBridge">Brings visual hierarchy and attention to detail to frontend work.</p>
+                </li>
+                <li class="experience-card">
+                  <div class="experience-card-head"><span class="experience-type" data-i18n="experience.typeEmployment">Employment</span><time data-i18n="experience.dateRange">2025 – 2026</time></div>
+                  <h4 data-i18n="experience.serviceRole">Restaurant Service Staff</h4>
+                  <p class="experience-org" data-i18n="experience.designerOrg">Chrong Baitong Restaurant</p>
+                  <p data-i18n="experience.serviceCopy">Handled customer transactions and POS payment processing, and coordinated with the team during peak hours.</p>
+                  <p class="experience-bridge" data-i18n="experience.serviceBridge">Practice communicating clearly and staying composed with customers under pressure.</p>
+                </li>
+              </ol>
+              <h3 class="experience-group-title" data-i18n="experience.groupProjects">Engineering &amp; collaborative projects</h3>
+              <p class="experience-group-note" data-i18n="experience.cvNote">Additional engineering projects.</p>
+              <ol class="experience-list">
+                <li class="experience-card is-featured">
+                  <div class="experience-card-head"><span class="experience-type" data-i18n="experience.angkorType">Team project · Live product</span><a class="experience-link" href="https://angkorodyssey.com/" target="_blank" rel="noopener noreferrer">angkorodyssey.com <span aria-hidden="true">↗</span></a></div>
+                  <h4>Angkor Odyssey <span class="experience-role" data-i18n="experience.angkorRole">Full-stack contributor</span></h4>
+                  <p data-i18n="experience.angkorCopy">Implemented booking-window rules across the public site, API, and staff dashboard. Worked on private-tour rates, bilingual draft import, and release preparation including backups and restore checks.</p>
+                  <div class="experience-tech"><span>Next.js</span><span>NestJS</span><span>PostgreSQL</span><span>TypeORM</span></div>
+                </li>
+                <li class="experience-card">
+                  <div class="experience-card-head"><span class="experience-type" data-i18n="experience.typeAcademic">Academic team project</span></div>
+                  <h4 data-i18n="experience.researchTitle">Research Conference &amp; Session Management System</h4>
+                  <p data-i18n="experience.researchCopy">Built session management with CRUD operations, scheduling, and an admin dashboard. Added role-based chair assignment and validation, using Thymeleaf for server-rendered views.</p>
+                  <div class="experience-tech"><span>Spring Boot</span><span>Thymeleaf</span><span>Git</span></div>
+                </li>
+                <li class="experience-card">
+                  <div class="experience-card-head"><span class="experience-type" data-i18n="experience.typeCollaborative">Collaborative project</span></div>
+                  <h4 data-i18n="experience.readingTitle">Khmer Digital Reading Community</h4>
+                  <p data-i18n="experience.readingCopy">Built book exchange, books, exchange, and chat features with Vue.js and NestJS. Added comments, likes, and reviews, plus APIs for pagination and sorting, and collaborated through a Git workflow.</p>
+                  <div class="experience-tech"><span>Vue.js</span><span>NestJS</span><span>Git</span></div>
+                </li>
+                <li class="experience-card">
+                  <div class="experience-card-head"><span class="experience-type" data-i18n="experience.typeProject">Project</span></div>
+                  <h4 data-i18n="experience.localcamTitle">LocalCam E-Commerce Platform</h4>
+                  <p data-i18n="experience.localcamCopy">Built frontend features with Vue.js, including product browsing, a responsive interface, and dynamic data rendering, and worked on authentication and database integration with Supabase.</p>
+                  <div class="experience-tech"><span>Vue.js</span><span>Supabase</span></div>
+                </li>
+              </ol>
+            </div>
+            <div class="experience-aside">
+              <div class="experience-panel availability-panel" data-internship-only>
+                <h3 class="availability-status"><span class="pulse-dot" aria-hidden="true"></span><span data-i18n="experience.availableNow">Available for internship</span></h3>
+                <dl class="experience-facts">
+                  <div><dt data-i18n="experience.seekingLabel">Seeking</dt><dd data-i18n="experience.seekingValue">Full-Stack / Backend Development</dd></div>
+                  <div><dt data-i18n="experience.startLabel">Start date</dt><dd data-i18n="experience.startValue">February 2027</dd></div>
+                  <div><dt data-i18n="experience.durationLabel">Duration</dt><dd data-i18n="experience.durationValue">12 weeks</dd></div>
+                  <div><dt data-i18n="experience.locationLabel">Location</dt><dd data-i18n="experience.locationValue">Phnom Penh, Cambodia</dd></div>
+                  <div><dt data-i18n="experience.workModeLabel">Work mode</dt><dd data-i18n="experience.workModeValue">On-site preferred, open to hybrid</dd></div>
+                  <div><dt data-i18n="experience.graduationLabel">Graduation</dt><dd data-i18n="experience.graduationValue">2027 (Expected)</dd></div>
+                  <div><dt data-i18n="experience.languagesLabel">Languages</dt><dd data-i18n="experience.languagesValue">Khmer (native), English</dd></div>
+                </dl>
+                <div class="availability-actions">
+                  <a class="button button-solid" data-email-link href="mailto:watannadavid@gmail.com?subject=Software%20Engineering%20Internship%20Opportunity%20%E2%80%93%20February%202027"><span data-i18n="contact.emailMe">Email me</span> <span aria-hidden="true">↗</span></a>
+                  <a class="button button-line" href="Davin_Vatanak_Public_CV.pdf" data-view-cv aria-haspopup="dialog"><span data-i18n="about.cv">View CV</span> <span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+              <div class="experience-panel">
+                <h3 data-i18n="experience.education">Education</h3>
+                <p class="experience-edu-school" data-i18n="experience.eduSchool">Institute of Technology of Cambodia (ITC)</p>
+                <p class="experience-edu-degree" data-i18n="beyond.graduationCopy">B.E. Information and Communication Engineering, expected 2027.</p>
+                <p class="experience-edu-note"><time data-i18n="experience.eduDates">2022 – present · Year 5</time></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" class="content-section skills-section">
+        <div class="shell skills-shell">
+          <div class="section-intro"><p class="section-index">0 / 4</p><h2 data-i18n="skills.title">Skills &amp; tools</h2></div>
+          <div class="skills-browser" data-skills></div>
+        </div>
+      </section>
+
+      <section id="notes" class="content-section notes-section">
+        <div class="shell">
+          <div class="section-heading-row">
+            <div><p class="section-index">0 / 5</p><h2 data-i18n="notes.title">Engineering notes</h2></div>
+            <p class="heading-note" data-i18n="notes.note">Short write-ups on how this site and its projects are engineered.</p>
+          </div>
+          <div class="notes-list" data-notes></div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact-section">
+        <div class="shell contact-grid">
+          <div><p class="section-index">0 / 6</p><h2 data-i18n="beyond.contact">Let’s build something together.</h2></div>
+          <div class="contact-copy">
+            <p class="lead" data-contact-lead>I’m seeking a 12-week software engineering internship starting in February 2027. I’m interested in building full-stack applications, developing APIs, and learning from experienced engineering teams. If you’re looking for an intern who enjoys solving real problems, I’d love to hear from you.</p>
+            <div class="contact-actions">
+              <a class="button button-solid" data-email-link href="mailto:watannadavid@gmail.com?subject=Software%20Engineering%20Internship%20Opportunity%20%E2%80%93%20February%202027"><span data-i18n="contact.emailMe">Email me</span> <span aria-hidden="true">↗</span></a>
+              <button class="button button-line" type="button" data-copy-email data-i18n="beyond.copy">Copy email</button>
+              <a class="button button-line" href="Davin_Vatanak_Public_CV.pdf" data-view-cv aria-haspopup="dialog"><span data-i18n="about.cv">View CV</span> <span aria-hidden="true">↗</span></a>
+              <a class="button button-line" href="Davin_Vatanak_Public_CV.pdf" download="Davin_Vatanak_CV.pdf"><span data-i18n="cv.download">Download CV</span> <span aria-hidden="true">↓</span></a>
+            </div>
+            <a class="contact-email" data-email-plain href="mailto:watannadavid@gmail.com">watannadavid@gmail.com</a>
+            <p class="copy-status" data-copy-status role="status" aria-live="polite"></p>
+            <p class="contact-meta"><span data-i18n="contact.based">Based in Cambodia</span><span aria-hidden="true">·</span><span data-i18n="contact.available" data-internship-only>Available from February 2027</span><span aria-hidden="true" data-internship-only>·</span><span><span data-i18n="contact.timezone">Phnom Penh</span> <time data-cambodia-clock></time></span></p>
+            <div class="contact-links"><a href="https://github.com/DavinVatanak" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/davin-vatanak" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-grid"><div class="footer-brand"><span class="brand-mark" aria-hidden="true"><b>0</b><b>1</b><b>0</b><b>1</b></span><span>Davin Vatanak</span></div><p data-i18n="footer.note">Made from 0s and 1s in Cambodia.</p><a href="#top" class="back-top" data-i18n="footer.top">Back to top ↑</a></div>
+      <div class="shell footer-bottom"><span>© <span data-year></span> Davin Vatanak</span><span class="footer-dv" aria-label="DV">01000100 01010110</span><span><span data-i18n="beyond.cambodia">Cambodia</span> · <time data-cambodia-clock></time></span></div>
     </footer>
-
-    <a href="#" style="position: fixed; bottom: 3rem; right: 3rem; background: #0088cc; color: #fff; width: 5.5rem; height: 5.5rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.8rem; box-shadow: 0 4px 10px rgba(0,0,0,0.2); text-decoration: none; z-index: 1000; transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">&#8593;</a>
-
-    <script src="./index.js"></script>
+    <nav class="floating-dock" aria-label="Quick navigation" data-dock hidden>
+      <div class="dock-progress" aria-hidden="true"></div>
+      <a class="dock-monogram" href="#top" aria-label="Davin Vatanak">DV</a>
+      <a href="#work" data-i18n="nav.work">Work</a>
+      <a href="#skills" data-i18n="beyond.stack">Stack</a>
+      <a href="#about" data-i18n="nav.about">About</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+      <button type="button" data-dock-language>ខ្មែរ</button>
+      <button type="button" data-dock-theme aria-label="Toggle color theme">0</button>
+      <button type="button" data-open-palette aria-label="Search or jump to">⌘</button>
+    </nav>
+    <div class="copy-toast" data-copy-toast aria-hidden="true" hidden></div>
+    <dialog class="command-palette" data-command-palette aria-labelledby="command-title">
+      <form method="dialog"><button type="submit" data-i18n="details.close">Close</button></form>
+      <h2 id="command-title" class="sr-only" data-i18n="beyond.palette">Search or jump to</h2>
+      <label class="command-search"><span aria-hidden="true">&gt;</span><input type="search" data-command-search aria-labelledby="command-title" data-i18n-placeholder="beyond.palette" placeholder="Search or jump to" autofocus /></label>
+      <ul class="command-list" data-command-list></ul>
+      <p data-command-empty hidden data-i18n="beyond.noCommands">No matching commands.</p>
+    </dialog>
+    <script src="js/tech-icons.js?v=3"></script>
+    <script src="js/skills.js?v=2"></script>
+    <script src="scripts/portrait.js?v=3"></script>
+    <dialog class="project-dialog" data-project-dialog aria-labelledby="project-dialog-title">
+      <form method="dialog">
+        <button class="project-dialog-close" data-i18n="details.close" autofocus>Close</button>
+      </form>
+      <div data-project-details></div>
+    </dialog>
+    <dialog class="cv-viewer" data-cv-viewer aria-labelledby="cv-title">
+      <div class="cv-shell">
+        <header class="cv-header">
+          <button type="button" class="cv-close" data-cv-close autofocus><span class="cv-close-arrow" aria-hidden="true">←</span><span class="cv-close-cross" aria-hidden="true">×</span><span class="sr-only" data-i18n="details.close">Close</span></button>
+          <h2 id="cv-title"><span class="cv-title-name">Davin Vatanak — </span><span data-i18n="cv.title">Curriculum Vitae</span></h2>
+          <div class="cv-header-actions">
+            <a class="cv-open" href="Davin_Vatanak_Public_CV.pdf" target="_blank" rel="noopener noreferrer"><span data-i18n="cv.open">Open PDF</span> <span aria-hidden="true">↗</span></a>
+            <a class="cv-download" href="Davin_Vatanak_Public_CV.pdf" download="Davin_Vatanak_CV.pdf"><span class="cv-download-text" data-i18n="cv.download">Download CV</span> <span aria-hidden="true">↓</span></a>
+          </div>
+        </header>
+        <div class="cv-scroll" data-cv-scroll tabindex="0" role="region" aria-labelledby="cv-title">
+          <p class="cv-loading" data-cv-loading role="status"><span aria-hidden="true"></span><span data-i18n="cv.loading">Loading CV…</span></p>
+          <div class="cv-error" data-cv-error hidden>
+            <p role="alert" data-i18n="cv.error">The preview could not be loaded. You can open the original PDF directly.</p>
+            <a href="Davin_Vatanak_Public_CV.pdf" target="_blank" rel="noopener noreferrer"><span data-i18n="cv.open">Open PDF</span> <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="cv-pages" data-cv-pages></div>
+        </div>
+        <footer class="cv-footer">
+          <div class="cv-zoom">
+            <button type="button" data-cv-zoom-out disabled><span aria-hidden="true">−</span><span class="sr-only" data-i18n="cv.zoomOut">Zoom out</span></button>
+            <output data-cv-scale>—</output>
+            <button type="button" data-cv-zoom-in disabled><span aria-hidden="true">+</span><span class="sr-only" data-i18n="cv.zoomIn">Zoom in</span></button>
+            <button type="button" data-cv-fit disabled data-i18n="cv.fit">Fit to width</button>
+            <span class="cv-page-count"><span class="sr-only" data-i18n="cv.page">Page</span> <output data-cv-page aria-live="polite">—</output></span>
+          </div>
+          <a class="cv-download cv-mobile-download" href="Davin_Vatanak_Public_CV.pdf" download="Davin_Vatanak_CV.pdf"><span data-i18n="cv.download">Download CV</span> <span aria-hidden="true">↓</span></a>
+        </footer>
+      </div>
+    </dialog>
+    <dialog class="lightbox" data-lightbox aria-labelledby="lightbox-caption">
+      <div class="lightbox-shell">
+        <button type="button" class="lightbox-close" data-lightbox-close autofocus>Close image viewer</button>
+        <figure class="lightbox-figure">
+          <img data-lightbox-image alt="" decoding="async">
+          <figcaption><span id="lightbox-caption" data-lightbox-caption></span><span class="lightbox-counter" data-lightbox-counter></span></figcaption>
+        </figure>
+        <div class="lightbox-nav">
+          <button type="button" data-lightbox-prev>Previous image</button>
+          <button type="button" data-lightbox-next>Next image</button>
+        </div>
+      </div>
+    </dialog>
+    <script src="js/private-projects.js?v=5"></script>
+    <script src="js/showcases.js?v=8"></script>
+    <script src="js/notes.js?v=2"></script>
+    <script src="js/internship-config.js?v=2"></script>
+    <script src="js/beyond.js?v=9"></script>
+    <script src="index.js?v=10"></script>
+    <script src="js/cv-viewer.js"></script>
   </body>
 </html>

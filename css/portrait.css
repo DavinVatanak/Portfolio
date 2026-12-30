@@ -1,0 +1,43 @@
+﻿.hero-portrait .binary-frame {
+  touch-action: pan-y pinch-zoom;
+}
+
+#binary-canvas:focus-visible {
+  outline-offset: -4px;
+}
+
+.portrait-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.hint-icon--hover,
+.hint-text--hover {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-portrait:not([data-input="touch"]) .hint-icon--touch,
+  .hero-portrait:not([data-input="touch"]) .hint-text--touch {
+    display: none;
+  }
+
+  .hero-portrait:not([data-input="touch"]) .hint-icon--hover,
+  .hero-portrait:not([data-input="touch"]) .hint-text--hover {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hint-icon--touch {
+    animation: portrait-tap 1.4s ease-in-out 3;
+  }
+}
+
+@keyframes portrait-tap {
+  50% { transform: translateY(2px) scale(.9); }
+}

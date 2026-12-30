@@ -1,0 +1,173 @@
+﻿.live-project-meta,
+.project-status-pair {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+
+.live-project-meta { margin-bottom: 8px; }
+
+.live-project-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ink);
+  font: 600 11px/1.25 var(--body);
+}
+
+.live-project-status > span {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.live-showcase .live-project-category {
+  margin: 4px 0 10px;
+  color: var(--ink);
+  font: 600 16px/1.3 var(--display);
+}
+
+.live-showcase .live-project-role {
+  margin: 12px 0 0;
+  font-size: 13px;
+}
+
+.live-project-actions,
+.case-site-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin: 12px 0;
+}
+
+.live-project-actions .project-details-button { margin: 0; }
+
+.live-project-actions .live-website-button,
+.case-site-actions .live-website-button {
+  width: auto;
+  min-height: 44px;
+  padding: 7px 12px;
+  font: 600 12px/1.35 var(--body);
+  text-transform: none;
+}
+
+.live-website-button span { margin-inline-start: 5px; }
+
+.live-browser {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.live-browser-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding-inline: 12px 4px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font: 500 11px/1.3 var(--mono);
+}
+
+.live-browser-bar button {
+  min-height: 44px;
+  padding-inline: 10px;
+  background: transparent;
+  color: var(--ink);
+  font: 500 12px/1.35 var(--body);
+}
+
+.live-browser-bar button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 3px; }
+.live-browser picture { display: block; }
+.live-browser img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: grayscale(1);
+  transition: filter .22s ease;
+}
+
+.live-browser.is-color img { filter: grayscale(0); }
+@media (hover: hover) { .live-browser:hover img { filter: grayscale(0); } }
+
+.project-directory-row.has-website {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+}
+
+.directory-visibility {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.directory-website {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 7px;
+  border-left: 1px solid var(--line);
+  color: var(--ink);
+  font: 500 11px/1.2 var(--body);
+  text-align: center;
+}
+
+.directory-website:is(:hover, :focus-visible) { text-decoration: underline; }
+.directory-website:focus-visible { outline-offset: -2px; }
+.project-status-pair { flex: 0 1 auto; justify-content: flex-end; }
+.project-status-pair .private-badge { flex: 0 1 auto; }
+
+.live-project-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding-bottom: 15px;
+}
+
+.live-project-gallery figure { margin: 0; min-width: 0; }
+.live-project-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+}
+
+.live-project-gallery figcaption {
+  margin-top: 6px;
+  color: var(--directory-muted);
+  font: 500 12px/1.4 var(--body);
+}
+
+@media (max-width: 600px) {
+  .live-browser picture { aspect-ratio: 1.58; overflow: hidden; }
+  .live-browser img { height: 100%; object-fit: cover; object-position: center top; }
+  .project-directory-row.has-website > button {
+    grid-template-columns: minmax(0, 1fr) 54px 60px 14px;
+    gap: 4px;
+  }
+  .project-directory-row.has-website .directory-stack { gap: 3px; }
+  .directory-website { padding-inline: 4px; max-width: 62px; }
+  .live-project-gallery { grid-template-columns: minmax(0, 1fr); }
+  .live-project-gallery figure:last-child { max-width: 230px; }
+}
+
+@media (max-width: 359px) {
+  .project-directory-row.has-website > button { grid-template-columns: minmax(0, 1fr) 52px 58px; }
+  .project-directory-row.has-website .directory-arrow { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-browser img { transition: none; }
+}

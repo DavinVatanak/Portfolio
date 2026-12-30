@@ -1,0 +1,194 @@
+﻿.skills-shell {
+  width: var(--shell);
+}
+
+.skills-shell .section-intro {
+  margin-bottom: clamp(24px, 4vw, 54px);
+}
+
+.skills-section .section-intro .section-index {
+  margin-bottom: 12px;
+}
+
+.skills-browser {
+  max-width: 900px;
+}
+
+.skills-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px clamp(4px, 1.6vw, 20px);
+  border-bottom: 1px solid var(--line);
+}
+
+.skills-tabs button {
+  position: relative;
+  min-height: 44px;
+  padding: 0 clamp(5px, .8vw, 12px);
+  background: transparent;
+  color: var(--muted);
+  font: 500 12px/1.4 var(--mono);
+  transition: color .18s ease;
+}
+
+.skills-tabs button:hover,
+.skills-tabs button[aria-selected="true"] { color: var(--ink); }
+
+.skills-tabs button[aria-selected="true"]::after {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: var(--ink);
+  content: "";
+}
+
+.skills-panel {
+  min-height: 218px;
+  padding: 20px 0 14px;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-tile {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 88px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+  gap: 8px;
+  padding: 10px 3px 6px;
+  background: transparent;
+  color: var(--ink);
+  font: 500 12px/1.35 var(--body);
+  text-align: center;
+  touch-action: manipulation;
+}
+
+.skill-mark {
+  position: relative;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  transition: transform .2s ease-out;
+}
+
+.skill-mark .technology-icon,
+.skill-brand {
+  grid-area: 1 / 1;
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  transition: opacity .22s ease;
+}
+
+.skill-brand { opacity: 0; }
+
+.skill-brand-mask {
+  background: var(--skill-brand-color);
+  mask: var(--skill-brand-image) center / contain no-repeat;
+}
+
+.skill-tile:is(.is-hovered, .is-color, :focus-visible) .skill-brand { opacity: 1; }
+.skill-tile:is(.is-hovered, .is-color, :focus-visible) .skill-mark:has(.skill-brand) .technology-icon { opacity: 0; }
+
+.skill-tile:is(.is-hovered, .is-color, :focus-visible) .skill-mark {
+  transform: translate(var(--skill-x, 0px), var(--skill-y, 0px)) scale(1.08);
+}
+
+.skill-name { overflow-wrap: anywhere; }
+.skill-bits { display: none; }
+
+.skill-tile.is-scrambling .skill-name { visibility: hidden; }
+
+.skill-tile.is-scrambling .skill-bits {
+  position: absolute;
+  top: 60px;
+  inset-inline: 3px;
+  display: block;
+  color: var(--muted);
+  font: 500 11px/1.5 var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.skills-collection summary {
+  display: flex;
+  width: fit-content;
+  min-height: 44px;
+  align-items: center;
+  gap: 9px;
+  color: var(--ink);
+  cursor: pointer;
+  font: 500 12px/1.5 var(--mono);
+  list-style: none;
+}
+
+.skills-collection summary::-webkit-details-marker { display: none; }
+.skills-collection-icon::before { content: "+"; }
+.skills-collection[open] .skills-collection-icon::before { content: "−"; }
+.skills-collection[open] [data-explore],
+.skills-collection:not([open]) [data-collapse] { display: none; }
+
+.skills-collection-body {
+  display: grid;
+  gap: 22px;
+  padding-top: 15px;
+}
+
+.skills-collection-group {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.skills-collection-group h3 {
+  margin-bottom: 12px;
+  color: var(--muted);
+  font: 500 12px/1.45 var(--mono);
+}
+
+@media (max-width: 900px) {
+  .skills-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .skills-panel { min-height: 314px; }
+}
+
+@media (max-width: 600px) {
+  .skills-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-mark,
+  .skill-tile:is(.is-hovered, .is-color, :focus-visible) .skill-mark {
+    transform: none;
+  }
+
+  .skills-tabs button,
+  .skill-mark .technology-icon,
+  .skill-brand { transition: none; }
+}
+
+/* Use a light treatment for monochrome wordmarks and retain readable marks in dark mode. */
+:root[data-theme="dark"] .skill-tile:is([data-skill="nextjs"], [data-skill="github"]) .skill-brand {
+  filter: invert(1);
+}
+
+:root[data-theme="dark"] .skill-tile:is([data-skill="prisma"], [data-skill="sqlite"], [data-skill="gradle"], [data-skill="yolo"], [data-skill="thymeleaf"]) .skill-brand {
+  display: none;
+}
+
+:root[data-theme="dark"] .skill-tile:is([data-skill="prisma"], [data-skill="sqlite"], [data-skill="gradle"], [data-skill="yolo"], [data-skill="thymeleaf"]) .skill-mark:has(.skill-brand) .technology-icon {
+  opacity: 1;
+}
+
+.skill-tile[aria-pressed="true"] .skill-mark:has(.skill-brand) .technology-icon { opacity: 0; }
+.skill-tile[aria-pressed="true"] .skill-brand { opacity: 1; }
+.skill-tile[aria-pressed="true"] .skill-name { text-decoration: underline; text-underline-offset: 4px; }
+:root[data-theme="dark"] .skill-tile[aria-pressed="true"]:is([data-skill="prisma"], [data-skill="sqlite"], [data-skill="gradle"], [data-skill="yolo"], [data-skill="thymeleaf"]) .skill-mark .technology-icon { opacity: 1; }
